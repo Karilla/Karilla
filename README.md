@@ -71,6 +71,4 @@ increasing difficulty, and the GitHub Actions
 `Python` `PyGame` `GitHub Actions`
 
 ## Contact
-
-[LinkedIn](https://www.linkedin.com/in/benoit-
 benoit.delay@proton.me
