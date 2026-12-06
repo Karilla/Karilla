@@ -24,20 +24,20 @@ University of Lausanne.
 
 ## Projects
 
-### 📡 [Nanostack on Zephyr RTOS](https://github.com/Travail-de-Bachelor-Delay-Benoit/zephyr-nanostack) (Bachelor thesis)
+### 📡 [Nanostack on Zephyr RTOS](https://github.com/Karilla/zephyr-nanostack) (Bachelor thesis)
 Port of Arm's Nanostack (the Wi-SUN / 6LoWPAN mesh stack from Mbed OS) to
-Zephyr, as an external Zephyr module.
+Zephyr, as an external Zephyr module, with a
+[ready-to-clone sample](https://github.com/Karilla/zephyr-nanostack-sample).
 - Rewrote the system layer with Zephyr primitives: stack timer, critical
-  sections, hardware RNG, event loop in its own thread
+  sections, RNG, event loop in its own thread, traces through Zephyr logging
 - Connected the stack to Zephyr's Ethernet and IEEE 802.15.4 sub-GHz drivers
-  through AF_PACKET sockets, and its AES-CCM and EAP-TLS calls to Mbed TLS
-- Ethernet bridge working (SLAAC, ping6, TCP server), radio frames exchanged
-  between two TI CC1352P7 boards. Full Wi-SUN network not validated on
-  hardware yet
-- Found a bug in Zephyr's TI CC13xx radio driver (only channel 0 gets the
-  right frequency)
+  through AF_PACKET sockets, with a private Mbed TLS 3.6 instance for EAP-TLS
+- Full Wi-SUN network validated on two TI CC1352P7 boards: EAP-TLS
+  authentication, RPL routing, UDP between border router and node
+- Found and fixed bugs in Zephyr's TI CC13xx radio support: antenna switch
+  configuration, RX buffer leak, 127-byte frame limit (Wi-SUN needs 2047)
 
-`C` `Zephyr` `west` `CMake/Kconfig` `Mbed TLS` `STM32F769I-DISCO` `CC1352P7`
+`C` `Zephyr` `Wi-SUN` `west` `CMake/Kconfig` `Mbed TLS` `CC1352P7` `STM32F769I-DISCO`
 
 ### 🕹️ [CHIP-8 emulator](https://github.com/Karilla/chip-8-emulator)
 CHIP-8 interpreter in C11, with a step-by-step debugger that shows the
